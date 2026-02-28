@@ -1,0 +1,319 @@
+{
+  "_meta": {
+    "models": {
+      "Job": "A scheduled recurring task assigned to an agent. Defines what the agent should do (via prompt or skill), when to do it (via cron or frequency), and tracks its execution status.",
+      "JobRun": "A single execution record for a job. Captures when the job ran, how long it took, and whether it succeeded or failed. Used to populate the Completed tab.",
+      "Skill": "A named capability available for selection as the action a job should perform, instead of writing a custom prompt."
+    },
+    "relationships": [
+      "Each Job belongs to one Agent (by agentName) and references either a skillId or a custom prompt as its action.",
+      "Each JobRun references a jobId and jobTitle, and is produced each time a Job fires.",
+      "skills is a flat list of available Skill options shown in the Job Detail action picker.",
+      "agents is a flat list of agent names shown in the Job Detail agent dropdown."
+    ]
+  },
+  "jobs": [
+    {
+      "id": "job-001",
+      "title": "Daily Research Digest",
+      "agentName": "Researcher",
+      "schedule": {
+        "type": "cron",
+        "cronExpression": "0 8 * * 1-5",
+        "timezone": "America/New_York",
+        "humanReadable": "Weekdays at 8:00 AM ET"
+      },
+      "status": "scheduled",
+      "prompt": "Search for the latest developments in AI and machine learning from the past 24 hours. Summarise the top 5 stories in bullet points and flag anything directly relevant to our product.",
+      "skillId": null,
+      "skillName": null,
+      "lastRun": {
+        "id": "run-101",
+        "jobId": "job-001",
+        "jobTitle": "Daily Research Digest",
+        "agentName": "Researcher",
+        "startedAt": "2026-02-27T08:00:04Z",
+        "completedAt": "2026-02-27T08:03:41Z",
+        "durationSeconds": 217,
+        "status": "success"
+      },
+      "nextRunAt": "2026-02-28T08:00:00Z",
+      "createdAt": "2026-01-15T10:22:00Z"
+    },
+    {
+      "id": "job-002",
+      "title": "Codebase Health Check",
+      "agentName": "Coder",
+      "schedule": {
+        "type": "frequency",
+        "frequencyValue": 6,
+        "frequencyUnit": "hours",
+        "timezone": "UTC",
+        "humanReadable": "Every 6 hours"
+      },
+      "status": "scheduled",
+      "prompt": null,
+      "skillId": "skill-code-review",
+      "skillName": "Code Review",
+      "lastRun": {
+        "id": "run-102",
+        "jobId": "job-002",
+        "jobTitle": "Codebase Health Check",
+        "agentName": "Coder",
+        "startedAt": "2026-02-27T06:00:02Z",
+        "completedAt": "2026-02-27T06:08:55Z",
+        "durationSeconds": 533,
+        "status": "success"
+      },
+      "nextRunAt": "2026-02-27T12:00:00Z",
+      "createdAt": "2026-01-20T14:05:00Z"
+    },
+    {
+      "id": "job-003",
+      "title": "Weekly Cost Report",
+      "agentName": "Analyst",
+      "schedule": {
+        "type": "cron",
+        "cronExpression": "0 9 * * 1",
+        "timezone": "America/Los_Angeles",
+        "humanReadable": "Mondays at 9:00 AM PT"
+      },
+      "status": "scheduled",
+      "prompt": "Pull last week's usage data and generate a cost breakdown report by agent. Highlight any agents that exceeded their budget threshold and suggest optimisations.",
+      "skillId": null,
+      "skillName": null,
+      "lastRun": {
+        "id": "run-103",
+        "jobId": "job-003",
+        "jobTitle": "Weekly Cost Report",
+        "agentName": "Analyst",
+        "startedAt": "2026-02-24T09:00:03Z",
+        "completedAt": "2026-02-24T09:04:18Z",
+        "durationSeconds": 255,
+        "status": "success"
+      },
+      "nextRunAt": "2026-03-02T09:00:00Z",
+      "createdAt": "2026-01-10T09:00:00Z"
+    },
+    {
+      "id": "job-004",
+      "title": "Overnight Data Sync",
+      "agentName": "Coordinator",
+      "schedule": {
+        "type": "cron",
+        "cronExpression": "0 2 * * *",
+        "timezone": "UTC",
+        "humanReadable": "Daily at 2:00 AM UTC"
+      },
+      "status": "failed",
+      "prompt": null,
+      "skillId": "skill-data-sync",
+      "skillName": "Data Sync",
+      "lastRun": {
+        "id": "run-104",
+        "jobId": "job-004",
+        "jobTitle": "Overnight Data Sync",
+        "agentName": "Coordinator",
+        "startedAt": "2026-02-27T02:00:01Z",
+        "completedAt": "2026-02-27T02:01:12Z",
+        "durationSeconds": 71,
+        "status": "failed"
+      },
+      "nextRunAt": "2026-02-28T02:00:00Z",
+      "createdAt": "2026-02-01T11:30:00Z"
+    },
+    {
+      "id": "job-005",
+      "title": "Uptime Monitor Ping",
+      "agentName": "Monitor",
+      "schedule": {
+        "type": "frequency",
+        "frequencyValue": 15,
+        "frequencyUnit": "minutes",
+        "timezone": "UTC",
+        "humanReadable": "Every 15 minutes"
+      },
+      "status": "scheduled",
+      "prompt": null,
+      "skillId": "skill-uptime-check",
+      "skillName": "Uptime Check",
+      "lastRun": {
+        "id": "run-105",
+        "jobId": "job-005",
+        "jobTitle": "Uptime Monitor Ping",
+        "agentName": "Monitor",
+        "startedAt": "2026-02-27T11:45:00Z",
+        "completedAt": "2026-02-27T11:45:08Z",
+        "durationSeconds": 8,
+        "status": "success"
+      },
+      "nextRunAt": "2026-02-27T12:00:00Z",
+      "createdAt": "2026-02-10T08:00:00Z"
+    },
+    {
+      "id": "job-006",
+      "title": "Monthly Stakeholder Summary",
+      "agentName": "Writer",
+      "schedule": {
+        "type": "cron",
+        "cronExpression": "0 10 1 * *",
+        "timezone": "Europe/London",
+        "humanReadable": "1st of each month at 10:00 AM GMT"
+      },
+      "status": "disabled",
+      "prompt": "Write a concise executive summary of the past month's agent activity, key outcomes, and cost efficiency. Format it as a short narrative report suitable for a non-technical audience.",
+      "skillId": null,
+      "skillName": null,
+      "lastRun": {
+        "id": "run-106",
+        "jobId": "job-006",
+        "jobTitle": "Monthly Stakeholder Summary",
+        "agentName": "Writer",
+        "startedAt": "2026-02-01T10:00:02Z",
+        "completedAt": "2026-02-01T10:06:44Z",
+        "durationSeconds": 402,
+        "status": "success"
+      },
+      "nextRunAt": null,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "job-007",
+      "title": "Security Audit Scan",
+      "agentName": "Coder",
+      "schedule": {
+        "type": "cron",
+        "cronExpression": "0 3 * * 0",
+        "timezone": "UTC",
+        "humanReadable": "Sundays at 3:00 AM UTC"
+      },
+      "status": "scheduled",
+      "prompt": null,
+      "skillId": "skill-security-scan",
+      "skillName": "Security Scan",
+      "lastRun": {
+        "id": "run-107",
+        "jobId": "job-007",
+        "jobTitle": "Security Audit Scan",
+        "agentName": "Coder",
+        "startedAt": "2026-02-22T03:00:01Z",
+        "completedAt": "2026-02-22T03:14:22Z",
+        "durationSeconds": 861,
+        "status": "success"
+      },
+      "nextRunAt": "2026-03-01T03:00:00Z",
+      "createdAt": "2026-01-25T16:00:00Z"
+    }
+  ],
+  "completedRuns": [
+    {
+      "id": "run-101",
+      "jobId": "job-001",
+      "jobTitle": "Daily Research Digest",
+      "agentName": "Researcher",
+      "startedAt": "2026-02-27T08:00:04Z",
+      "completedAt": "2026-02-27T08:03:41Z",
+      "durationSeconds": 217,
+      "status": "success"
+    },
+    {
+      "id": "run-105",
+      "jobId": "job-005",
+      "jobTitle": "Uptime Monitor Ping",
+      "agentName": "Monitor",
+      "startedAt": "2026-02-27T11:45:00Z",
+      "completedAt": "2026-02-27T11:45:08Z",
+      "durationSeconds": 8,
+      "status": "success"
+    },
+    {
+      "id": "run-104",
+      "jobId": "job-004",
+      "jobTitle": "Overnight Data Sync",
+      "agentName": "Coordinator",
+      "startedAt": "2026-02-27T02:00:01Z",
+      "completedAt": "2026-02-27T02:01:12Z",
+      "durationSeconds": 71,
+      "status": "failed"
+    },
+    {
+      "id": "run-102",
+      "jobId": "job-002",
+      "jobTitle": "Codebase Health Check",
+      "agentName": "Coder",
+      "startedAt": "2026-02-27T06:00:02Z",
+      "completedAt": "2026-02-27T06:08:55Z",
+      "durationSeconds": 533,
+      "status": "success"
+    },
+    {
+      "id": "run-108",
+      "jobId": "job-005",
+      "jobTitle": "Uptime Monitor Ping",
+      "agentName": "Monitor",
+      "startedAt": "2026-02-27T11:30:00Z",
+      "completedAt": "2026-02-27T11:30:09Z",
+      "durationSeconds": 9,
+      "status": "success"
+    },
+    {
+      "id": "run-109",
+      "jobId": "job-001",
+      "jobTitle": "Daily Research Digest",
+      "agentName": "Researcher",
+      "startedAt": "2026-02-26T08:00:03Z",
+      "completedAt": "2026-02-26T08:04:12Z",
+      "durationSeconds": 249,
+      "status": "success"
+    },
+    {
+      "id": "run-110",
+      "jobId": "job-004",
+      "jobTitle": "Overnight Data Sync",
+      "agentName": "Coordinator",
+      "startedAt": "2026-02-26T02:00:01Z",
+      "completedAt": "2026-02-26T02:09:38Z",
+      "durationSeconds": 577,
+      "status": "success"
+    },
+    {
+      "id": "run-111",
+      "jobId": "job-002",
+      "jobTitle": "Codebase Health Check",
+      "agentName": "Coder",
+      "startedAt": "2026-02-26T18:00:01Z",
+      "completedAt": "2026-02-26T18:07:44Z",
+      "durationSeconds": 463,
+      "status": "success"
+    },
+    {
+      "id": "run-112",
+      "jobId": "job-003",
+      "jobTitle": "Weekly Cost Report",
+      "agentName": "Analyst",
+      "startedAt": "2026-02-24T09:00:03Z",
+      "completedAt": "2026-02-24T09:04:18Z",
+      "durationSeconds": 255,
+      "status": "success"
+    },
+    {
+      "id": "run-107",
+      "jobId": "job-007",
+      "jobTitle": "Security Audit Scan",
+      "agentName": "Coder",
+      "startedAt": "2026-02-22T03:00:01Z",
+      "completedAt": "2026-02-22T03:14:22Z",
+      "durationSeconds": 861,
+      "status": "success"
+    }
+  ],
+  "agents": ["Researcher", "Writer", "Coder", "Analyst", "Monitor", "Coordinator", "Advisor"],
+  "skills": [
+    { "id": "skill-code-review", "name": "Code Review" },
+    { "id": "skill-data-sync", "name": "Data Sync" },
+    { "id": "skill-uptime-check", "name": "Uptime Check" },
+    { "id": "skill-security-scan", "name": "Security Scan" },
+    { "id": "skill-summarise", "name": "Summarise" },
+    { "id": "skill-web-search", "name": "Web Search" }
+  ]
+}

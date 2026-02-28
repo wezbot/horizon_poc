@@ -1,0 +1,72 @@
+/* Design Tokens for Horizon */
+/* Based on CSS custom properties — add to your global CSS */
+
+:root {
+  /* Semantic tokens */
+  --color-primary: #FF6B2B;   /* Orange — buttons, links, active states */
+  --color-secondary: #8B5CF6; /* Purple — tags, highlights, secondary elements */
+
+  /* Neutral palette (Stone) */
+  --color-bg: #F5F4F0;
+  --color-elevated: #FFFFFF;
+  --color-surface: #F0EFEB;
+  --color-border: #E5E3DC;
+  --color-text-primary: #1C1917;
+  --color-text-secondary: #78716C;
+  --color-text-disabled: #A8A29E;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Dark mode */
+.dark {
+  --color-bg: #0C0A09;
+  --color-elevated: #1C1917;
+  --color-surface: #292524;
+  --color-border: #44403C;
+  --color-text-primary: #F5F5F4;
+  --color-text-secondary: #A8A29E;
+  --color-text-disabled: #78716C;
+}
+
+/*
+ * Screen Design Component Tokens
+ *
+ * The provided components use `var(--sd-*)` CSS custom properties for theming.
+ * Map your color tokens to these variables so the components pick up your design system.
+ *
+ * Add this block to your global CSS, inside the same :root and .dark blocks above.
+ */
+
+:root {
+  --sd-bg:            var(--color-bg);
+  --sd-elevated:      var(--color-elevated);
+  --sd-surface:       var(--color-surface);
+  --sd-border:        var(--color-border);
+  --sd-text-primary:  var(--color-text-primary);
+  --sd-text-secondary: var(--color-text-secondary);
+  --sd-text-disabled: var(--color-text-disabled);
+
+  /* Extended tokens used by some components */
+  --sd-bg-deep:       #F8F7F4;
+  --sd-surface-hover: #E8E7E3;
+  --sd-border-light:  #D4D2CC;
+}
+
+.dark {
+  --sd-bg:            var(--color-bg);
+  --sd-elevated:      var(--color-elevated);
+  --sd-surface:       var(--color-surface);
+  --sd-border:        var(--color-border);
+  --sd-text-primary:  var(--color-text-primary);
+  --sd-text-secondary: var(--color-text-secondary);
+  --sd-text-disabled: var(--color-text-disabled);
+
+  /* Extended tokens used by some components */
+  --sd-bg-deep:       #0A0908;
+  --sd-surface-hover: #312E2B;
+  --sd-border-light:  #57534E;
+}

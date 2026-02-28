@@ -1,0 +1,160 @@
+{
+  "agents": [
+    {
+      "id": "agent-001",
+      "name": "Researcher",
+      "title": "Research Specialist",
+      "model": "claude-opus-4-6",
+      "avatarUrl": null,
+      "status": "running",
+      "stats": {
+        "tokensToday": 42810,
+        "spendTodayUsd": 0.61,
+        "tokensThisMonth": 684200,
+        "spendThisMonthUsd": 9.74
+      },
+      "currentTask": {
+        "id": "task-001",
+        "title": "Research competitor pricing pages and summarize key differences",
+        "status": "in_progress"
+      },
+      "scheduledJobs": [
+        {
+          "id": "job-004",
+          "name": "Changelog summariser",
+          "schedule": "Fridays at 5:00 PM",
+          "nextRunAt": "2026-02-28T17:00:00Z",
+          "status": "paused"
+        }
+      ]
+    },
+    {
+      "id": "agent-002",
+      "name": "Writer",
+      "title": "Content Writer",
+      "model": "claude-sonnet-4-6",
+      "avatarUrl": null,
+      "status": "running",
+      "stats": {
+        "tokensToday": 31450,
+        "spendTodayUsd": 0.44,
+        "tokensThisMonth": 512800,
+        "spendThisMonthUsd": 7.18
+      },
+      "currentTask": {
+        "id": "task-002",
+        "title": "Draft weekly engineering status update for the team",
+        "status": "in_progress"
+      },
+      "scheduledJobs": [
+        {
+          "id": "job-001",
+          "name": "Daily standup digest",
+          "schedule": "Daily at 9:00 AM",
+          "nextRunAt": "2026-02-28T09:00:00Z",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "agent-003",
+      "name": "Coder",
+      "title": "Software Engineer",
+      "model": "claude-sonnet-4-6",
+      "avatarUrl": null,
+      "status": "running",
+      "stats": {
+        "tokensToday": 58920,
+        "spendTodayUsd": 0.82,
+        "tokensThisMonth": 920100,
+        "spendThisMonthUsd": 12.88
+      },
+      "currentTask": {
+        "id": "task-008",
+        "title": "Implement rate limiting middleware for the public API endpoints",
+        "status": "in_progress"
+      },
+      "scheduledJobs": []
+    },
+    {
+      "id": "agent-004",
+      "name": "Analyst",
+      "title": "Data Analyst",
+      "model": "claude-haiku-4-5",
+      "avatarUrl": null,
+      "status": "idle",
+      "stats": {
+        "tokensToday": 9340,
+        "spendTodayUsd": 0.07,
+        "tokensThisMonth": 248600,
+        "spendThisMonthUsd": 1.99
+      },
+      "currentTask": null,
+      "scheduledJobs": [
+        {
+          "id": "job-003",
+          "name": "Weekly cost report",
+          "schedule": "Mondays at 8:00 AM",
+          "nextRunAt": "2026-03-02T08:00:00Z",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "agent-005",
+      "name": "Monitor",
+      "title": "Systems Monitor",
+      "model": "claude-haiku-4-5",
+      "avatarUrl": null,
+      "status": "running",
+      "stats": {
+        "tokensToday": 4120,
+        "spendTodayUsd": 0.03,
+        "tokensThisMonth": 87400,
+        "spendThisMonthUsd": 0.70
+      },
+      "currentTask": null,
+      "scheduledJobs": [
+        {
+          "id": "job-002",
+          "name": "API uptime check",
+          "schedule": "Every 15 minutes",
+          "nextRunAt": "2026-02-27T19:00:00Z",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "agent-006",
+      "name": "Coordinator",
+      "title": "Project Coordinator",
+      "model": "claude-sonnet-4-6",
+      "avatarUrl": null,
+      "status": "idle",
+      "stats": {
+        "tokensToday": 0,
+        "spendTodayUsd": 0,
+        "tokensThisMonth": 143700,
+        "spendThisMonthUsd": 2.01
+      },
+      "currentTask": null,
+      "scheduledJobs": []
+    },
+    {
+      "id": "agent-007",
+      "name": "Advisor",
+      "title": "Strategic Advisor",
+      "model": "claude-opus-4-6",
+      "avatarUrl": null,
+      "status": "offline",
+      "stats": {
+        "tokensToday": 0,
+        "spendTodayUsd": 0,
+        "tokensThisMonth": 38200,
+        "spendThisMonthUsd": 0.54
+      },
+      "currentTask": null,
+      "scheduledJobs": []
+    }
+  ]
+}

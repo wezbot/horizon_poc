@@ -1,0 +1,112 @@
+{
+  "summary": {
+    "today": {
+      "tokensUsed": 148760,
+      "spendUsd": 2.47
+    },
+    "last7Days": {
+      "tokensUsed": 821400,
+      "spendUsd": 11.84
+    },
+    "thisMonth": {
+      "tokensUsed": 2796800,
+      "spendUsd": 38.92
+    }
+  },
+  "dailyUsage": [
+    { "date": "2026-02-01", "tokensUsed": 58800,  "spendUsd": 0.84 },
+    { "date": "2026-02-02", "tokensUsed": 78400,  "spendUsd": 1.12 },
+    { "date": "2026-02-03", "tokensUsed": 67200,  "spendUsd": 0.96 },
+    { "date": "2026-02-04", "tokensUsed": 54600,  "spendUsd": 0.78 },
+    { "date": "2026-02-05", "tokensUsed": 61600,  "spendUsd": 0.88 },
+    { "date": "2026-02-06", "tokensUsed": 86800,  "spendUsd": 1.24 },
+    { "date": "2026-02-07", "tokensUsed": 75600,  "spendUsd": 1.08 },
+    { "date": "2026-02-08", "tokensUsed": 64400,  "spendUsd": 0.92 },
+    { "date": "2026-02-09", "tokensUsed": 95200,  "spendUsd": 1.36 },
+    { "date": "2026-02-10", "tokensUsed": 82600,  "spendUsd": 1.18 },
+    { "date": "2026-02-11", "tokensUsed": 50400,  "spendUsd": 0.72 },
+    { "date": "2026-02-12", "tokensUsed": 44800,  "spendUsd": 0.64 },
+    { "date": "2026-02-13", "tokensUsed": 100800, "spendUsd": 1.44 },
+    { "date": "2026-02-14", "tokensUsed": 89600,  "spendUsd": 1.28 },
+    { "date": "2026-02-15", "tokensUsed": 106400, "spendUsd": 1.52 },
+    { "date": "2026-02-16", "tokensUsed": 128800, "spendUsd": 1.84 },
+    { "date": "2026-02-17", "tokensUsed": 117600, "spendUsd": 1.68 },
+    { "date": "2026-02-18", "tokensUsed": 86800,  "spendUsd": 1.24 },
+    { "date": "2026-02-19", "tokensUsed": 100800, "spendUsd": 1.44 },
+    { "date": "2026-02-20", "tokensUsed": 123200, "spendUsd": 1.76 },
+    { "date": "2026-02-21", "tokensUsed": 134400, "spendUsd": 1.92 },
+    { "date": "2026-02-22", "tokensUsed": 112000, "spendUsd": 1.60 },
+    { "date": "2026-02-23", "tokensUsed": 131600, "spendUsd": 1.88 },
+    { "date": "2026-02-24", "tokensUsed": 117600, "spendUsd": 1.68 },
+    { "date": "2026-02-25", "tokensUsed": 142800, "spendUsd": 2.04 },
+    { "date": "2026-02-26", "tokensUsed": 148400, "spendUsd": 2.12 },
+    { "date": "2026-02-27", "tokensUsed": 148760, "spendUsd": 2.47 }
+  ],
+  "agentBreakdown": [
+    {
+      "agentName": "Coder",
+      "model": "claude-opus-4-6",
+      "tokensUsed": 1044000,
+      "spendUsd": 14.92,
+      "percentOfTotal": 38.3,
+      "avgCostPerRun": 0.829,
+      "runCount": 18
+    },
+    {
+      "agentName": "Researcher",
+      "model": "claude-sonnet-4-6",
+      "tokensUsed": 718200,
+      "spendUsd": 10.26,
+      "percentOfTotal": 26.4,
+      "avgCostPerRun": 0.428,
+      "runCount": 24
+    },
+    {
+      "agentName": "Writer",
+      "model": "claude-sonnet-4-6",
+      "tokensUsed": 577400,
+      "spendUsd": 8.24,
+      "percentOfTotal": 21.2,
+      "avgCostPerRun": 0.258,
+      "runCount": 32
+    },
+    {
+      "agentName": "Analyst",
+      "model": "claude-sonnet-4-6",
+      "tokensUsed": 256200,
+      "spendUsd": 2.40,
+      "percentOfTotal": 6.2,
+      "avgCostPerRun": 0.160,
+      "runCount": 15
+    },
+    {
+      "agentName": "Coordinator",
+      "model": "claude-sonnet-4-6",
+      "tokensUsed": 131600,
+      "spendUsd": 1.84,
+      "percentOfTotal": 4.7,
+      "avgCostPerRun": 0.230,
+      "runCount": 8
+    },
+    {
+      "agentName": "Monitor",
+      "model": "claude-haiku-4-5",
+      "tokensUsed": 49000,
+      "spendUsd": 0.82,
+      "percentOfTotal": 2.1,
+      "avgCostPerRun": 0.001,
+      "runCount": 820
+    },
+    {
+      "agentName": "Advisor",
+      "model": "claude-opus-4-6",
+      "tokensUsed": 20400,
+      "spendUsd": 0.44,
+      "percentOfTotal": 1.1,
+      "avgCostPerRun": 0.147,
+      "runCount": 3
+    }
+  ],
+  "agents": ["Researcher", "Writer", "Coder", "Analyst", "Monitor", "Coordinator", "Advisor"],
+  "models": ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5"]
+}

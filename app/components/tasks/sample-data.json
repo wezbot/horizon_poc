@@ -1,0 +1,204 @@
+{
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Audit logging infrastructure",
+      "description": "Review the current logging setup across all services. Identify gaps in coverage, inconsistent log levels, and any PII leakage. Produce a prioritised remediation list with suggested tooling changes.",
+      "agentName": "Coder",
+      "agentInitials": "CD",
+      "status": "scheduled",
+      "priority": "high",
+      "dueDate": "2026-03-02",
+      "createdAt": "2026-02-25T09:00:00Z",
+      "updatedAt": "2026-02-25T09:00:00Z"
+    },
+    {
+      "id": "task-002",
+      "title": "Draft Q1 newsletter",
+      "description": "Write a 400-word internal newsletter covering product updates, team highlights, and key metrics from Q1. Tone should be warm and direct. Include a brief section on upcoming priorities for Q2.",
+      "agentName": "Writer",
+      "agentInitials": "WR",
+      "status": "scheduled",
+      "priority": "medium",
+      "dueDate": "2026-03-07",
+      "createdAt": "2026-02-26T11:30:00Z",
+      "updatedAt": "2026-02-26T11:30:00Z"
+    },
+    {
+      "id": "task-003",
+      "title": "Review competitor pricing",
+      "description": "Search for current pricing pages and any recent price changes from our top 5 competitors. Summarise findings in a comparison table. Flag any pricing model shifts worth escalating.",
+      "agentName": "Researcher",
+      "agentInitials": "RS",
+      "status": "scheduled",
+      "priority": "low",
+      "dueDate": "2026-03-14",
+      "createdAt": "2026-02-27T08:00:00Z",
+      "updatedAt": "2026-02-27T08:00:00Z"
+    },
+    {
+      "id": "task-004",
+      "title": "Refactor authentication module",
+      "description": "The current auth module has grown unwieldy. Break it into focused sub-modules: session management, token handling, and permission checks. Ensure all existing tests pass and add coverage for edge cases.",
+      "agentName": "Coder",
+      "agentInitials": "CD",
+      "status": "queue",
+      "priority": "high",
+      "dueDate": "2026-02-28",
+      "createdAt": "2026-02-20T14:00:00Z",
+      "updatedAt": "2026-02-27T07:00:00Z"
+    },
+    {
+      "id": "task-005",
+      "title": "Summarise last week's activity",
+      "description": "Pull the activity log from Feb 17–23 and produce a concise summary: total runs, top agents by volume, any anomalies, and cost breakdown. Output as a short markdown report.",
+      "agentName": "Analyst",
+      "agentInitials": "AN",
+      "status": "queue",
+      "priority": "medium",
+      "dueDate": "2026-02-27",
+      "createdAt": "2026-02-24T09:00:00Z",
+      "updatedAt": "2026-02-24T09:00:00Z"
+    },
+    {
+      "id": "task-006",
+      "title": "Research AI agent frameworks",
+      "description": "Identify the top open-source and commercial AI agent frameworks released or updated in 2026. For each, note the key differentiators, licensing, and community activity. Focus on anything relevant to our stack.",
+      "agentName": "Researcher",
+      "agentInitials": "RS",
+      "status": "queue",
+      "priority": "medium",
+      "dueDate": "2026-03-05",
+      "createdAt": "2026-02-26T16:00:00Z",
+      "updatedAt": "2026-02-26T16:00:00Z"
+    },
+    {
+      "id": "task-007",
+      "title": "Generate weekly cost report",
+      "description": "Compile token spend and cost data for the week of Feb 24–28. Break down by agent, by model, and by day. Flag any agents that exceeded their weekly budget threshold.",
+      "agentName": "Analyst",
+      "agentInitials": "AN",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-02-27",
+      "createdAt": "2026-02-24T08:30:00Z",
+      "updatedAt": "2026-02-27T06:00:00Z"
+    },
+    {
+      "id": "task-008",
+      "title": "Write API documentation",
+      "description": "Document the public-facing API endpoints added in the last two sprints. Include request/response schemas, example calls, error codes, and authentication requirements. Target audience: external developers.",
+      "agentName": "Writer",
+      "agentInitials": "WR",
+      "status": "in-progress",
+      "priority": "medium",
+      "dueDate": "2026-03-03",
+      "createdAt": "2026-02-22T10:00:00Z",
+      "updatedAt": "2026-02-27T09:00:00Z"
+    },
+    {
+      "id": "task-009",
+      "title": "Monitor uptime anomalies",
+      "description": "Review the last 7 days of uptime ping results. Identify any patterns in downtime or latency spikes. Produce a short incident summary for any outages longer than 2 minutes.",
+      "agentName": "Monitor",
+      "agentInitials": "MN",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-02-27",
+      "createdAt": "2026-02-25T07:00:00Z",
+      "updatedAt": "2026-02-27T05:00:00Z"
+    },
+    {
+      "id": "task-010",
+      "title": "Analyse user behaviour patterns",
+      "description": "Review the last 30 days of session data and identify the top 3 user flows that lead to drop-off. Summarise findings with supporting data and suggest two actionable experiments.",
+      "agentName": "Researcher",
+      "agentInitials": "RS",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-02-26",
+      "createdAt": "2026-02-18T11:00:00Z",
+      "updatedAt": "2026-02-26T15:30:00Z"
+    },
+    {
+      "id": "task-011",
+      "title": "Update README",
+      "description": "Bring the project README up to date with the latest setup instructions, environment variable list, and deployment steps. Remove references to deprecated config options.",
+      "agentName": "Writer",
+      "agentInitials": "WR",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-02-25",
+      "createdAt": "2026-02-20T09:00:00Z",
+      "updatedAt": "2026-02-25T14:00:00Z"
+    },
+    {
+      "id": "task-012",
+      "title": "Security vulnerability scan",
+      "description": "Run a full dependency audit and static analysis scan. Produce a report of all critical and high severity findings with recommended remediation steps and estimated effort.",
+      "agentName": "Coder",
+      "agentInitials": "CD",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-02-26",
+      "createdAt": "2026-02-19T13:00:00Z",
+      "updatedAt": "2026-02-26T17:00:00Z"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-001",
+      "title": "Weekly Research Brief",
+      "description": "Search for the latest developments in [topic] from the past 7 days. Summarise the top 5 findings in bullet points and flag anything directly relevant to our product or competitors.",
+      "agentName": "Researcher",
+      "priority": "medium",
+      "savedFromTaskId": "task-010",
+      "createdAt": "2026-02-20T09:00:00Z"
+    },
+    {
+      "id": "tpl-002",
+      "title": "Code Review & Audit",
+      "description": "Review the specified module or codebase area. Identify code quality issues, security concerns, missing tests, and areas for refactoring. Produce a prioritised list of recommendations.",
+      "agentName": "Coder",
+      "priority": "high",
+      "savedFromTaskId": "task-012",
+      "createdAt": "2026-02-22T14:00:00Z"
+    },
+    {
+      "id": "tpl-003",
+      "title": "Cost Analysis Report",
+      "description": "Compile token spend and cost data for the specified time period. Break down by agent, model, and day. Flag any budget threshold breaches and suggest optimisation actions.",
+      "agentName": "Analyst",
+      "priority": "medium",
+      "savedFromTaskId": "task-007",
+      "createdAt": "2026-02-24T10:00:00Z"
+    },
+    {
+      "id": "tpl-004",
+      "title": "Content Draft",
+      "description": "Write a [type] piece of content on [topic]. Target length: [word count]. Tone: [tone]. Include a summary paragraph, key sections, and a closing call to action.",
+      "agentName": "Writer",
+      "priority": "low",
+      "savedFromTaskId": "task-002",
+      "createdAt": "2026-02-26T11:00:00Z"
+    },
+    {
+      "id": "tpl-005",
+      "title": "Competitor Analysis",
+      "description": "Research the top [N] competitors in [market]. For each, summarise their positioning, pricing, key features, and recent product changes. Produce a comparison table and highlight strategic gaps.",
+      "agentName": "Researcher",
+      "priority": "medium",
+      "savedFromTaskId": null,
+      "createdAt": "2026-02-27T08:00:00Z"
+    }
+  ],
+  "agents": [
+    { "name": "Researcher", "initials": "RS" },
+    { "name": "Writer",     "initials": "WR" },
+    { "name": "Coder",      "initials": "CD" },
+    { "name": "Analyst",    "initials": "AN" },
+    { "name": "Monitor",    "initials": "MN" },
+    { "name": "Coordinator","initials": "CO" },
+    { "name": "Advisor",    "initials": "AD" }
+  ]
+}

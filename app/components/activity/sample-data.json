@@ -1,0 +1,300 @@
+{
+  "entries": [
+    {
+      "id": "act-001",
+      "agentName": "Monitor",
+      "eventType": "job_run",
+      "summary": "API uptime check passed — all endpoints healthy",
+      "detail": "Ran scheduled uptime check across 4 API endpoints. All returned 200 within acceptable latency thresholds. No anomalies detected.",
+      "timestamp": "2026-02-27T18:45:00Z",
+      "tokensUsed": 312,
+      "costUsd": 0.004,
+      "rawLog": [
+        "→ Starting uptime check job",
+        "→ Checking endpoint: /api/health",
+        "✓ /api/health — 200 OK (42ms)",
+        "→ Checking endpoint: /api/agents",
+        "✓ /api/agents — 200 OK (67ms)",
+        "→ Checking endpoint: /api/jobs",
+        "✓ /api/jobs — 200 OK (55ms)",
+        "→ Checking endpoint: /api/activity",
+        "✓ /api/activity — 200 OK (48ms)",
+        "✓ All endpoints healthy. Job complete."
+      ]
+    },
+    {
+      "id": "act-002",
+      "agentName": "Writer",
+      "eventType": "task_completed",
+      "summary": "Completed: Refactor agent prompt templates for coding assistant",
+      "detail": "Rewrote the prompt templates for the coding assistant agent. Improved clarity, added structured output formatting instructions, and reduced token overhead by approximately 18%.",
+      "timestamp": "2026-02-27T17:30:00Z",
+      "tokensUsed": 8204,
+      "costUsd": 0.11,
+      "rawLog": [
+        "→ Task started: Refactor agent prompt templates",
+        "→ Reading existing prompt template files (3 files)",
+        "→ Analysing token usage patterns across last 30 runs",
+        "→ Identified 3 areas of verbosity",
+        "→ Drafting revised system prompt",
+        "→ Drafting revised user prompt structure",
+        "→ Running diff against original (−18% token reduction)",
+        "→ Writing updated templates to output",
+        "✓ Task complete. Templates updated."
+      ]
+    },
+    {
+      "id": "act-003",
+      "agentName": "Researcher",
+      "eventType": "task_started",
+      "summary": "Started: Research competitor pricing pages",
+      "detail": "Began researching competitor pricing pages. Task involves visiting and extracting pricing tiers, features, and positioning from 6 target product sites.",
+      "timestamp": "2026-02-27T16:12:00Z",
+      "tokensUsed": 1540,
+      "costUsd": 0.022,
+      "rawLog": [
+        "→ Task received: Research competitor pricing pages",
+        "→ Identifying target competitors (6 sites)",
+        "→ Fetching page: https://competitor-a.com/pricing",
+        "→ Parsing pricing structure...",
+        "✓ Found 3 tiers on competitor-a",
+        "→ Fetching page: https://competitor-b.com/pricing",
+        "→ Parsing pricing structure...",
+        "✓ Found 4 tiers on competitor-b",
+        "→ Task in progress, continuing..."
+      ]
+    },
+    {
+      "id": "act-004",
+      "agentName": "Analyst",
+      "eventType": "error",
+      "summary": "Job failed: Weekly cost report — timeout after 30s",
+      "detail": "The weekly cost report job timed out after 30 seconds while attempting to aggregate usage data. The data source may have been unavailable or slow to respond.",
+      "timestamp": "2026-02-27T14:05:00Z",
+      "tokensUsed": 0,
+      "costUsd": 0,
+      "rawLog": [
+        "→ Starting job: Weekly cost report",
+        "→ Connecting to usage data source...",
+        "→ Waiting for response...",
+        "→ Waiting for response... (10s elapsed)",
+        "→ Waiting for response... (20s elapsed)",
+        "✗ Timeout after 30s — no response from data source",
+        "✗ Job failed. Retry scheduled for next cycle."
+      ]
+    },
+    {
+      "id": "act-005",
+      "agentName": "Coder",
+      "eventType": "agent_online",
+      "summary": "Agent came online",
+      "detail": "Coder agent initialised and ready to accept tasks. Model loaded: claude-sonnet-4-6.",
+      "timestamp": "2026-02-27T13:00:00Z",
+      "tokensUsed": 0,
+      "costUsd": 0,
+      "rawLog": [
+        "→ Agent initialising...",
+        "→ Loading model: claude-sonnet-4-6",
+        "→ Skill registry loaded (4 skills)",
+        "✓ Agent online and ready"
+      ]
+    },
+    {
+      "id": "act-006",
+      "agentName": "Coder",
+      "eventType": "task_completed",
+      "summary": "Completed: Implement rate limiting middleware",
+      "detail": "Implemented token-bucket rate limiting middleware for the public API. Supports per-client limits, configurable burst windows, and returns RFC-compliant 429 responses with Retry-After headers.",
+      "timestamp": "2026-02-27T12:48:00Z",
+      "tokensUsed": 14320,
+      "costUsd": 0.20,
+      "rawLog": [
+        "→ Task started: Implement rate limiting middleware",
+        "→ Reading existing API route structure",
+        "→ Designing token-bucket algorithm",
+        "→ Writing middleware: rate-limit.ts",
+        "→ Writing tests: rate-limit.test.ts",
+        "→ Running test suite (12 tests)",
+        "✓ 12/12 tests passing",
+        "→ Documenting middleware interface",
+        "✓ Task complete. Files written."
+      ]
+    },
+    {
+      "id": "act-007",
+      "agentName": "Monitor",
+      "eventType": "job_run",
+      "summary": "API uptime check — 1 endpoint degraded",
+      "detail": "/api/reports returned 200 but with elevated latency (1,840ms vs 200ms baseline). All other endpoints healthy. Flagged for review.",
+      "timestamp": "2026-02-27T12:30:00Z",
+      "tokensUsed": 408,
+      "costUsd": 0.006,
+      "rawLog": [
+        "→ Starting uptime check job",
+        "→ Checking endpoint: /api/health",
+        "✓ /api/health — 200 OK (38ms)",
+        "→ Checking endpoint: /api/agents",
+        "✓ /api/agents — 200 OK (71ms)",
+        "→ Checking endpoint: /api/reports",
+        "⚠ /api/reports — 200 OK (1840ms) — DEGRADED",
+        "→ Checking endpoint: /api/activity",
+        "✓ /api/activity — 200 OK (52ms)",
+        "⚠ 1 endpoint degraded. Flagged for review."
+      ]
+    },
+    {
+      "id": "act-008",
+      "agentName": "Writer",
+      "eventType": "task_started",
+      "summary": "Started: Draft weekly engineering status update",
+      "detail": "Began drafting the weekly engineering status update. Will summarise completed work, in-progress items, and blockers for the engineering team digest.",
+      "timestamp": "2026-02-27T09:45:00Z",
+      "tokensUsed": 620,
+      "costUsd": 0.009,
+      "rawLog": [
+        "→ Task received: Draft weekly engineering status update",
+        "→ Gathering context from recent activity log",
+        "→ Identifying completed tasks this week (6 found)",
+        "→ Identifying in-progress tasks (3 found)",
+        "→ Identifying blocked tasks (1 found)",
+        "→ Drafting summary structure...",
+        "→ Task in progress, continuing..."
+      ]
+    },
+    {
+      "id": "act-009",
+      "agentName": "Analyst",
+      "eventType": "task_started",
+      "summary": "Started: Analyse customer feedback from February",
+      "detail": "Began processing customer feedback submissions from February. Will tag each entry by theme and produce a summary distribution.",
+      "timestamp": "2026-02-27T08:30:00Z",
+      "tokensUsed": 2100,
+      "costUsd": 0.016,
+      "rawLog": [
+        "→ Task received: Analyse customer feedback from February",
+        "→ Loading feedback dataset (247 entries)",
+        "→ Initialising theme taxonomy (8 categories)",
+        "→ Processing entries 1–50...",
+        "→ Processing entries 51–100...",
+        "→ Processing entries 101–150...",
+        "→ Task in progress, continuing..."
+      ]
+    },
+    {
+      "id": "act-010",
+      "agentName": "Writer",
+      "eventType": "job_run",
+      "summary": "Daily standup digest sent",
+      "detail": "Generated and distributed the daily standup digest. Covered 3 running tasks, 1 blocked task, and 2 completed tasks from the previous day.",
+      "timestamp": "2026-02-27T09:00:00Z",
+      "tokensUsed": 3840,
+      "costUsd": 0.054,
+      "rawLog": [
+        "→ Starting job: Daily standup digest",
+        "→ Fetching task status snapshot",
+        "→ Found 3 in-progress, 1 blocked, 2 completed",
+        "→ Generating digest content...",
+        "→ Formatting for distribution",
+        "→ Sending digest to configured channels",
+        "✓ Digest sent. Job complete."
+      ]
+    },
+    {
+      "id": "act-011",
+      "agentName": "Advisor",
+      "eventType": "agent_offline",
+      "summary": "Agent went offline",
+      "detail": "Advisor agent shut down gracefully. No tasks were in progress at the time of shutdown.",
+      "timestamp": "2026-02-26T22:15:00Z",
+      "tokensUsed": 0,
+      "costUsd": 0,
+      "rawLog": [
+        "→ Shutdown signal received",
+        "→ Checking for active tasks... none",
+        "→ Flushing pending logs",
+        "✓ Agent offline"
+      ]
+    },
+    {
+      "id": "act-012",
+      "agentName": "Researcher",
+      "eventType": "task_completed",
+      "summary": "Completed: Summarise changelog for v2.4 release",
+      "detail": "Read through the v2.4 release diff and produced a plain-language changelog summary covering 14 features, 9 bug fixes, and 3 deprecations.",
+      "timestamp": "2026-02-26T17:00:00Z",
+      "tokensUsed": 5670,
+      "costUsd": 0.081,
+      "rawLog": [
+        "→ Task received: Summarise changelog for v2.4",
+        "→ Fetching release diff from repository",
+        "→ Parsing 847 changed lines across 23 files",
+        "→ Categorising changes: features, fixes, deprecations",
+        "→ Found 14 features, 9 fixes, 3 deprecations",
+        "→ Drafting plain-language summary",
+        "→ Reviewing for accuracy",
+        "✓ Changelog summary complete."
+      ]
+    },
+    {
+      "id": "act-013",
+      "agentName": "Monitor",
+      "eventType": "job_run",
+      "summary": "API uptime check passed — all endpoints healthy",
+      "detail": "Routine uptime check. All 4 API endpoints returned 200 within normal latency. No issues.",
+      "timestamp": "2026-02-26T16:45:00Z",
+      "tokensUsed": 298,
+      "costUsd": 0.004,
+      "rawLog": [
+        "→ Starting uptime check job",
+        "✓ /api/health — 200 OK (40ms)",
+        "✓ /api/agents — 200 OK (63ms)",
+        "✓ /api/reports — 200 OK (188ms)",
+        "✓ /api/activity — 200 OK (51ms)",
+        "✓ All endpoints healthy. Job complete."
+      ]
+    },
+    {
+      "id": "act-014",
+      "agentName": "Coder",
+      "eventType": "error",
+      "summary": "Error: Unhandled exception during code generation task",
+      "detail": "An unhandled exception occurred while the Coder agent was generating test scaffolding. The task was marked as blocked and requires manual review.",
+      "timestamp": "2026-02-26T14:22:00Z",
+      "tokensUsed": 3210,
+      "costUsd": 0.045,
+      "rawLog": [
+        "→ Task started: Generate test scaffolding for auth module",
+        "→ Reading auth module source (1,240 lines)",
+        "→ Planning test cases...",
+        "→ Writing test file...",
+        "✗ Unhandled exception: TypeError — Cannot read properties of undefined (reading 'routes')",
+        "✗ Stack trace captured",
+        "✗ Task marked as blocked. Awaiting manual review."
+      ]
+    },
+    {
+      "id": "act-015",
+      "agentName": "Analyst",
+      "eventType": "job_run",
+      "summary": "Weekly cost report generated successfully",
+      "detail": "Generated the weekly cost report covering Feb 17–23. Total spend: $22.40. Coder was the highest consumer at $9.12 (40.7% of total).",
+      "timestamp": "2026-02-24T08:05:00Z",
+      "tokensUsed": 4890,
+      "costUsd": 0.068,
+      "rawLog": [
+        "→ Starting job: Weekly cost report",
+        "→ Fetching usage data for Feb 17–23",
+        "→ Aggregating by agent...",
+        "→ Coder: 638,400 tokens / $9.12",
+        "→ Researcher: 421,000 tokens / $6.00",
+        "→ Writer: 312,800 tokens / $4.45",
+        "→ Others: 186,200 tokens / $2.83",
+        "→ Total: $22.40",
+        "→ Generating report document",
+        "✓ Weekly cost report complete."
+      ]
+    }
+  ],
+  "agents": ["Researcher", "Writer", "Coder", "Analyst", "Monitor", "Advisor"],
+  "eventTypes": ["task_started", "task_completed", "job_run", "job_failed", "agent_online", "agent_offline", "error"]
+}

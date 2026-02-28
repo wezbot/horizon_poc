@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "models": {
+      "Skill": "A named capability available to agents, either globally (shared across all agents) or scoped to a specific agent. The content field is a markdown string describing what the skill does and how to invoke it.",
+      "Agent": "A lightweight reference to an agent in the fleet, used for grouping agent-specific skills."
+    },
+    "relationships": [
+      "Each Skill has a scope of either 'global' or 'agent'.",
+      "Agent-scoped skills have an agentName field referencing a specific agent.",
+      "Global skills have agentName set to null.",
+      "agents is the flat list of agents whose skills appear in this section."
+    ]
+  },
+  "skills": [
+    {
+      "id": "skill-001",
+      "name": "Web Search",
+      "scope": "global",
+      "agentName": null,
+      "content": "## Web Search\n\nPerforms a real-time web search using a configured search provider.\n\n### Usage\nInvoke this skill when you need up-to-date information not available in your training data. Provide a clear, specific query for best results.\n\n### Parameters\n- `query` (string, required): The search query to execute.\n- `maxResults` (number, optional): Maximum number of results to return. Defaults to 5.\n\n### Output\nReturns a list of search results, each containing a title, URL, and snippet. Results are ordered by relevance.\n\n### Notes\n- Avoid overly broad queries. Break complex searches into focused sub-queries.\n- Rate limits apply. Do not call this skill in a tight loop.",
+      "createdAt": "2026-01-10T09:00:00Z",
+      "updatedAt": "2026-02-01T11:00:00Z"
+    },
+    {
+      "id": "skill-002",
+      "name": "Summarise Text",
+      "scope": "global",
+      "agentName": null,
+      "content": "## Summarise Text\n\nCondenses a long piece of text into a concise summary.\n\n### Usage\nPass any block of text and this skill will return a short summary. Useful for processing documents, articles, or meeting transcripts.\n\n### Parameters\n- `text` (string, required): The content to summarise.\n- `maxLength` (number, optional): Approximate maximum word count for the output. Defaults to 150.\n- `format` (string, optional): Output format — `prose` or `bullets`. Defaults to `prose`.\n\n### Output\nA condensed summary in the requested format.",
+      "createdAt": "2026-01-10T09:05:00Z",
+      "updatedAt": "2026-01-10T09:05:00Z"
+    },
+    {
+      "id": "skill-003",
+      "name": "Send Slack Message",
+      "scope": "global",
+      "agentName": null,
+      "content": "## Send Slack Message\n\nSends a message to a specified Slack channel or user via the configured Slack integration.\n\n### Usage\nUse this skill to post notifications, summaries, or alerts into Slack. Requires the Slack integration to be configured in settings.\n\n### Parameters\n- `channel` (string, required): Channel name (e.g. `#ops-alerts`) or user ID.\n- `message` (string, required): The message body. Supports Slack markdown formatting.\n- `username` (string, optional): Display name override for the bot. Defaults to the configured bot name.\n\n### Output\nReturns `{ ok: true, ts: string }` on success, or an error object on failure.",
+      "createdAt": "2026-01-15T14:00:00Z",
+      "updatedAt": "2026-02-10T08:30:00Z"
+    },
+    {
+      "id": "skill-004",
+      "name": "Code Review",
+      "scope": "agent",
+      "agentName": "Coder",
+      "content": "## Code Review\n\nAnalyses a provided code snippet or diff and returns a structured review.\n\n### Usage\nProvide the code to review along with optional context about the language, framework, and what to focus on.\n\n### Parameters\n- `code` (string, required): The code or diff to review.\n- `language` (string, optional): Programming language hint (e.g. `typescript`, `python`).\n- `focus` (array of strings, optional): Areas to prioritise — e.g. `[\"security\", \"performance\", \"readability\"]`.\n\n### Output\nA structured review with:\n- Summary of findings\n- Line-specific comments (if applicable)\n- Overall recommendation (approve / request changes)\n\n### Notes\n- For large diffs, limit to the most critical files to stay within context limits.",
+      "createdAt": "2026-01-20T10:00:00Z",
+      "updatedAt": "2026-02-15T09:00:00Z"
+    },
+    {
+      "id": "skill-005",
+      "name": "Run Shell Command",
+      "scope": "agent",
+      "agentName": "Coder",
+      "content": "## Run Shell Command\n\nExecutes a shell command in the configured sandbox environment and returns stdout/stderr.\n\n### Usage\nUse for build steps, test runs, file operations, or any task requiring shell access. Commands run in an isolated sandbox.\n\n### Parameters\n- `command` (string, required): The shell command to execute.\n- `cwd` (string, optional): Working directory. Defaults to the project root.\n- `timeout` (number, optional): Maximum execution time in seconds. Defaults to 30.\n\n### Output\n- `stdout` (string)\n- `stderr` (string)\n- `exitCode` (number)\n\n### Notes\n- Network access is disabled in the sandbox by default.\n- Destructive commands (rm -rf, etc.) require explicit confirmation.",
+      "createdAt": "2026-01-20T10:10:00Z",
+      "updatedAt": "2026-01-20T10:10:00Z"
+    },
+    {
+      "id": "skill-006",
+      "name": "Competitor Research",
+      "scope": "agent",
+      "agentName": "Researcher",
+      "content": "## Competitor Research\n\nConducts structured research on a specified competitor or market segment.\n\n### Usage\nProvide a company name or product category and this skill will compile a research brief covering positioning, pricing, features, and recent news.\n\n### Parameters\n- `target` (string, required): Company name, product name, or market segment.\n- `depth` (string, optional): Research depth — `brief` (3-5 key points) or `deep` (full analysis). Defaults to `brief`.\n- `focusAreas` (array of strings, optional): Specific aspects to prioritise, e.g. `[\"pricing\", \"product changes\"]`.\n\n### Output\nA structured research brief in markdown format.",
+      "createdAt": "2026-01-25T11:00:00Z",
+      "updatedAt": "2026-02-18T14:00:00Z"
+    },
+    {
+      "id": "skill-007",
+      "name": "SQL Query",
+      "scope": "agent",
+      "agentName": "Analyst",
+      "content": "## SQL Query\n\nExecutes a read-only SQL query against the configured data warehouse and returns results.\n\n### Usage\nUse to pull structured data for analysis or reporting. Only SELECT statements are permitted.\n\n### Parameters\n- `query` (string, required): A valid SQL SELECT statement.\n- `database` (string, optional): Target database name. Defaults to the primary analytics database.\n- `limit` (number, optional): Maximum rows to return. Defaults to 500, maximum 5000.\n\n### Output\n- `columns` (array of strings): Column names.\n- `rows` (array of arrays): Row data.\n- `rowCount` (number): Total rows returned.\n\n### Notes\n- Write operations (INSERT, UPDATE, DELETE) are blocked.\n- Queries exceeding 30 seconds will time out.",
+      "createdAt": "2026-02-01T09:00:00Z",
+      "updatedAt": "2026-02-01T09:00:00Z"
+    },
+    {
+      "id": "skill-008",
+      "name": "Uptime Check",
+      "scope": "agent",
+      "agentName": "Monitor",
+      "content": "## Uptime Check\n\nPings a list of configured endpoints and reports their availability and response times.\n\n### Usage\nCalled automatically on schedule, or manually to get a snapshot of current service health.\n\n### Parameters\n- `endpoints` (array of strings, optional): URLs to check. Defaults to the full configured endpoint list.\n- `timeout` (number, optional): Request timeout in milliseconds. Defaults to 5000.\n\n### Output\nAn array of results per endpoint:\n- `url` (string)\n- `status` (number): HTTP status code, or 0 on timeout/connection error.\n- `responseTimeMs` (number)\n- `healthy` (boolean)",
+      "createdAt": "2026-02-05T08:00:00Z",
+      "updatedAt": "2026-02-20T07:00:00Z"
+    },
+    {
+      "id": "skill-009",
+      "name": "Draft Content",
+      "scope": "agent",
+      "agentName": "Writer",
+      "content": "## Draft Content\n\nGenerates a draft of a specified content type based on a brief.\n\n### Usage\nProvide a content type, target audience, and key points to cover. The skill returns a structured draft ready for review.\n\n### Parameters\n- `type` (string, required): Content type — e.g. `blog post`, `email`, `social post`, `newsletter section`.\n- `brief` (string, required): Description of what the content should cover, including tone and key messages.\n- `wordCount` (number, optional): Approximate target word count. Defaults vary by type.\n- `audience` (string, optional): Target audience description.\n\n### Output\nA draft in markdown format with a suggested title and body.",
+      "createdAt": "2026-02-08T10:00:00Z",
+      "updatedAt": "2026-02-08T10:00:00Z"
+    }
+  ],
+  "agents": [
+    { "name": "Researcher", "initials": "RS" },
+    { "name": "Writer",     "initials": "WR" },
+    { "name": "Coder",      "initials": "CD" },
+    { "name": "Analyst",    "initials": "AN" },
+    { "name": "Monitor",    "initials": "MN" },
+    { "name": "Coordinator","initials": "CO" },
+    { "name": "Advisor",    "initials": "AD" }
+  ]
+}
